@@ -1,0 +1,191 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #1a0a2e 0%, #060614 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* Stars */
+.stars-bg { position: absolute; inset: 0; pointer-events: none; }
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle var(--dur, 2s) ease-in-out infinite;
+}
+
+/* Ambient orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.25;
+  animation: orbFloat 8s ease-in-out infinite;
+}
+.orb-1 { width: 400px; height: 400px; background: #6B21A8; top: -100px; left: -100px; }
+.orb-2 { width: 300px; height: 300px; background: #1e40af; bottom: -80px; right: -80px; animation-delay: -3s; }
+.orb-3 { width: 250px; height: 250px; background: #7c3aed; top: 50%; left: 60%; animation-delay: -5s; }
+
+/* Content */
+.loading-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Book */
+.book-container {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.book {
+  position: relative;
+  width: 100px;
+  height: 130px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.book-cover {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #6B21A8, #3b0764);
+  border-radius: 4px 12px 12px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px rgba(107,33,168,0.6), 0 0 60px rgba(107,33,168,0.3), inset -4px 0 8px rgba(0,0,0,0.4);
+}
+
+.book-icon { font-size: 40px; animation: float 2s ease-in-out infinite; }
+
+.book-pages {
+  position: absolute;
+  right: -8px;
+  top: 6px;
+  bottom: 6px;
+  width: 12px;
+}
+
+.page {
+  height: 20%;
+  background: linear-gradient(90deg, #f0e6ff, #e9d5ff);
+  margin-bottom: 1px;
+  border-radius: 0 2px 2px 0;
+  transform-origin: left center;
+  animation: pageFlip 3s ease-in-out infinite;
+  box-shadow: 1px 0 3px rgba(0,0,0,0.2);
+}
+
+.book-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(ellipse at center, rgba(147,51,234,0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Particles */
+.particle {
+  position: absolute;
+  bottom: 0;
+  font-size: 14px;
+  animation: particleRise var(--dur, 2s) ease-out infinite;
+  pointer-events: none;
+}
+
+/* Title */
+.loading-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(24px, 5vw, 36px);
+  letter-spacing: 2px;
+  animation: fadeIn 1s ease-out;
+}
+.title-book {
+  background: linear-gradient(135deg, #c084fc, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.title-cms { color: #e9d5ff; }
+
+/* Phase */
+.loading-phase {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  color: #a78bca;
+  letter-spacing: 1px;
+  min-height: 24px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* Progress */
+.progress-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 320px;
+  max-width: 90vw;
+}
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 3px;
+  position: relative;
+  overflow: visible;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6B21A8, #9333ea, #c084fc);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+  position: relative;
+}
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  right: -1px; top: -1px;
+  width: 8px; height: 8px;
+  background: #c084fc;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #9333ea;
+}
+.progress-glow {
+  position: absolute;
+  top: -8px;
+  width: 20px; height: 20px;
+  background: radial-gradient(circle, rgba(147,51,234,0.8) 0%, transparent 70%);
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: left 0.3s ease;
+}
+.progress-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  color: #9333ea;
+  letter-spacing: 2px;
+}
+
+/* Lore */
+.loading-lore {
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  color: #4b3e6e;
+  letter-spacing: 1px;
+  animation: fadeIn 2s ease-out;
+}
